@@ -80,3 +80,6 @@ The pass limits were written down before any results existed and were not change
 - [PyBaMM](https://github.com/pybamm-team/PyBaMM) (BSD-3-Clause): the battery simulator.
 - Cell data: Chen et al., *J. Electrochem. Soc.* 167, 080534 (2020), included with PyBaMM.
 - Driving profiles (UDDS, US06): [pybamm-data](https://github.com/pybamm-team/pybamm-data) (BSD-3-Clause).
+
+## Licence
+[MIT](LICENSE). The libraries and data listed under Credits keep their own licences.
