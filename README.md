@@ -4,6 +4,10 @@ How full is a battery? This project estimates the **state of charge (SOC)** of a
 
 **Everything here is simulated.** No real battery or circuit board was used.
 
+![Three batteries draining side by side: the true level, counting only, and the Kalman filter](docs/results/battery.gif)
+
+*A whole discharge in a few seconds. The current sensor is slightly faulty, so counting slowly drifts away from the true level, while the filter stays closer. This is one run; the table below shows the worst of ten.*
+
 ## The problem
 A battery has no fuel sensor. You can only measure its **voltage**, **current** and **temperature**, and work out how full it is from those.
 
@@ -62,6 +66,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python sim/run_estimators.py    # compare the filter with counting
 make -C c test                            # check the C version against Python
 .venv/bin/python sim/demo.py              # watch the estimate live
+.venv/bin/python sim/animate.py           # redraw the battery animation
 ```
 
 `make -C c arm` builds it for a Cortex-M4F chip (needs `arm-none-eabi-gcc`).
