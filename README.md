@@ -2,7 +2,7 @@
 
 How full is a battery? This project estimates the **state of charge (SOC)** of a lithium-ion cell, the percentage your phone shows next to the battery icon.
 
-**Everything here is simulated.** No real battery or circuit board was used.
+**The battery is simulated**, so no real cell was used. The filter itself also [runs on a real STM32 board](#on-a-real-board).
 
 ![Three batteries draining side by side: the true level, counting only, and the Kalman filter](docs/results/battery.gif)
 
@@ -51,10 +51,26 @@ The "battery" is then driven like an electric car's, in city and highway traffic
 
 The filter was also rewritten in **C** so it can run on a small microcontroller. It needs about 3 kB of program memory and 96 bytes of RAM, and gives the same answers as the Python version.
 
+## On a real board
+The C filter runs on a NUCLEO-G474RE (STM32, 170 MHz). One step takes **26 µs**, and over 136,466 samples it matched the Python version within the 0.0001 limit set beforehand.
+
+This is what the board prints over its USB cable (some rows left out):
+
+```
+ hour | current A | voltage V | TRUE % | counting % | filter % | cycles
+  0.0 |    0.07   |   4.095   |  90.0  |    89.4    |   90.6   | 4543
+  2.0 |    2.60   |   3.833   |  66.4  |    63.7    |   64.4   | 4534
+  4.0 |    2.40   |   3.619   |  43.3  |    38.7    |   40.4   | 4494
+  6.0 |    0.10   |   3.482   |  20.3  |    13.7    |   16.7   | 4355
+  6.9 |    8.08   |   3.062   |  10.0  |     2.6    |    8.2   | 3132
+```
+
+Settings, build steps and how to check it yourself: [`mcu/README.md`](mcu/README.md).
+
 ## Where it fails
 - **Hot or cold.** The model was made at 25 °C only. At 10 °C or 40 °C the error reaches about 14 %, and plain counting does better.
 - **A confident wrong guess.** If it restarts while the battery is working and guesses 30 % too high, it does not recover.
-- **Not tested on hardware.** Real cells behave less neatly than simulated ones, so expect larger errors.
+- **Not tested on a real battery.** Real cells behave less neatly than simulated ones, so expect larger errors.
 
 ## Run it
 You need Python 3, `gcc` and `make`.
@@ -76,6 +92,7 @@ make -C c test                            # check the C version against Python
 |---|---|
 | `sim/` | Python: battery data, circuit model, filter and tests |
 | `c/` | The filter in C |
+| `mcu/` | The STM32 project that runs it on the board |
 | `model/` | The fitted circuit values |
 | `docs/` | [Technical details](docs/TECHNICAL.md), [test plan](docs/PLAN.md) and result plots |
 

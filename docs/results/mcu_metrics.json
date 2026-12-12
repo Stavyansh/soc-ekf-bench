@@ -1,0 +1,55 @@
+{
+ "label": "bench-measured timing and outputs on NUCLEO-G474RE at 170 MHz; inputs are simulated",
+ "samples": 131066,
+ "worst_vs_python": 6.681023875731995e-05,
+ "worst_vs_laptop_c": 7.569567077592154e-06,
+ "pass_1e-4_vs_python": true,
+ "cycles_mean": 4426.501930325179,
+ "cycles_max": 4568,
+ "us_mean": 26.038246648971644,
+ "us_max": 26.870588235294118,
+ "vectors": {
+  "p2_udds_25C": {
+   "samples": 24857,
+   "max_abs_dsoc_vs_python": 1.3814520632926541e-05,
+   "max_abs_dsoc_vs_laptop_c": 3.040252288810663e-06,
+   "cycles_mean": 4425.840648509474,
+   "cycles_max": 4568
+  },
+  "p2_us06_25C": {
+   "samples": 17619,
+   "max_abs_dsoc_vs_python": 6.681023875731995e-05,
+   "max_abs_dsoc_vs_laptop_c": 2.622196990986758e-06,
+   "cycles_mean": 4441.625971962087,
+   "cycles_max": 4568
+  },
+  "p3_udds_25C_m30": {
+   "samples": 24857,
+   "max_abs_dsoc_vs_python": 1.5822175242652392e-05,
+   "max_abs_dsoc_vs_laptop_c": 4.773369445265629e-07,
+   "cycles_mean": 4425.867723377721,
+   "cycles_max": 4568
+  },
+  "p4_us06_25C_p50mA": {
+   "samples": 17619,
+   "max_abs_dsoc_vs_python": 2.211513753691552e-05,
+   "max_abs_dsoc_vs_laptop_c": 7.747251586920356e-07,
+   "cycles_mean": 4438.987910778137,
+   "cycles_max": 4568
+  },
+  "p5_udds_10C": {
+   "samples": 24857,
+   "max_abs_dsoc_vs_python": 2.9502432922323685e-05,
+   "max_abs_dsoc_vs_laptop_c": 7.569567077592154e-06,
+   "cycles_mean": 4447.705475318824,
+   "cycles_max": 4568
+  },
+  "p3b_udds_25C_p30": {
+   "samples": 21257,
+   "max_abs_dsoc_vs_python": 3.332842423456328e-05,
+   "max_abs_dsoc_vs_laptop_c": 2.562991119336999e-06,
+   "cycles_mean": 4380.337582913864,
+   "cycles_max": 4568
+  }
+ }
+}

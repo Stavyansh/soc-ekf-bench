@@ -2,7 +2,7 @@
 
 The short version is in the [main README](../README.md). Paths below are from the repository root.
 
-**Domain:** bms  |  **Level:** 4  |  **Status:** complete (v3): P1–P6 all PASS. Simulated; the MCU build is built-only, not flashed.
+**Domain:** bms  |  **Level:** 4  |  **Status:** complete (v3): P1–P6 all PASS. Battery data simulated; the C filter also runs on a NUCLEO-G474RE (bench-measured, 2026-12-12).
 
 ## Summary
 State-of-charge (SOC) estimation for a Li-ion cell: an extended Kalman filter (EKF) on a 2-RC
@@ -30,6 +30,7 @@ Each failure that came up along the way (EKF v1, C port v2) is kept with its roo
 | `model/` | Fitted ECM parameters (`ecm_25C.json`, v3) |
 | `c/` | Portable C estimator (`include/`, `src/`), host test harness and ARM size check (`test/`), `Makefile` |
 | `test/check_c_vs_python.py` | C-vs-Python comparison (P6) |
+| `mcu/` | STM32 project for the NUCLEO-G474RE, serial demo and on-board tests |
 | `docs/PLAN.md` | Stages, test protocols, pass criteria |
 | `docs/results/` | Plots and metrics JSON, including the superseded v1/v2 results |
 
@@ -177,7 +178,11 @@ Model: `V = OCV(SOC) − R0·I − η(I) − V1 − V2`, with two RC branches an
 - Stage 4, microcontroller (**built-only**, Cortex-M4F, arm-none-eabi-gcc 13.2, `-O2`), EKF v3: estimator code +
   tables 3,128 B flash (step function 908 B, model tables with slopes 1,652 B), 96 B RAM per estimator. Whole test
   program with libm: 6,860 B text, 676 B RAM. No software-double routines linked: all maths runs on the
-  single-precision FPU. Not flashed and not timed on hardware.
+  single-precision FPU.
+- Stage 5, on the board (**bench-measured** timing and outputs, **simulated** inputs, added 2026-12-12):
+  NUCLEO-G474RE at 170 MHz, `-O2`. All six test vectors sent over serial: worst difference 6.7e-5 SOC from
+  Python and 7.6e-6 from the C build on the laptop. One `soc_ekf_step` takes about 4,400 cycles (26 µs), at
+  most 4,568 (26.9 µs). Numbers: `results/mcu_metrics.json`; how to repeat: [`../mcu/README.md`](../mcu/README.md).
 
 ## Known limitations
 - The "real battery" is a physics model, not a cell on a bench. It has a different structure from the
@@ -192,7 +197,7 @@ Model: `V = OCV(SOC) − R0·I − η(I) − V1 − V2`, with two RC branches an
   estimate into the flat 85–95 % OCV region, and its covariance collapses to ±0.2 % (measured on v2; v3 behaves the same). For the next 10 min the
   measurements disagree by 3–8 σ, and a plain EKF ignores that. Known remedies: an iterated update, or raising
   the covariance again when the normalised innovation stays large. Not implemented yet.
-- Truth, sensors and model are all simulated. No result here is bench-measured.
+- Truth, sensors and model are all simulated. Only the board's timing and outputs are bench-measured; no battery was measured.
 
 ## Reproduce
 ```
@@ -218,5 +223,4 @@ make -C c arm                                         # Cortex-M4F build, size r
 None of these are done yet. Each would follow the same rule: pass criteria fixed before the first run.
 - Temperature-indexed tables, fitted from the 10 °C and 40 °C pulse tests that are already in `data/`.
 - Recovery from a wrong estimate made under load (P3b +30 %): an iterated update, or covariance inflation driven by the normalised innovation.
-- Run the C estimator on a NUCLEO-G474RE and measure cycles per step with the DWT cycle counter.
 - Hysteresis in the model, then a test against real cell data (a public dataset or a bench test).

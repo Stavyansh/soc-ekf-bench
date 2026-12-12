@@ -4,3 +4,9 @@ __pycache__/
 build/
 data/*.csv
 .omc/
+# board project: ST drivers come back from CubeMX, estimator copies from c/ via mcu/patch_main.py
+mcu/soc_bench/Drivers/
+mcu/soc_bench/**/Debug/
+mcu/soc_bench/**/Release/
+mcu/soc_bench/Core/*/soc_ekf*
+mcu/cubemx.log

@@ -35,6 +35,9 @@ counting, and ported to C with tests that check C against Python.
 5. **Docs** _(done 2026-11-27: README has a results summary, repo layout and next steps; limitations written up)_: README results (all labelled **simulated**) and limitations.
    Optional later: run the C core on the G474 and count cycles with DWT (built-only/bench-measured).
 
+6. **On the board** _(done 2026-12-12, added after stages 1-5)_: the six P6 vectors run on a NUCLEO-G474RE, with the
+   same 1e-4 limit against Python. Passed (6.7e-5); see `results/mcu_metrics.json`.
+
 ## Stage 3 protocol (fixed 2026-11-27, before any estimator was run)
 - **Sensor model** (1 Hz): voltage σ = 2 mV then 12-bit over 0–5 V (1.22 mV LSB); current σ = 20 mA then
   12-bit over ±25 A (12.2 mA LSB), plus an optional offset; temperature σ = 0.5 °C (not used by the EKF).
