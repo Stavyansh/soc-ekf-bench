@@ -1,0 +1,119 @@
+{
+  "pybamm_version": "26.11.0.0",
+  "param_set": "Chen2020",
+  "model": "SPMe, lumped thermal",
+  "q_nominal_Ah": 5.0,
+  "files": {
+    "ocv_25C.csv": {
+      "duration_h": 41.875,
+      "soc_end": 0.9867,
+      "V_min": 2.5035,
+      "V_max": 4.1999,
+      "I_min_A": -0.25,
+      "I_max_A": 0.25,
+      "T_max_C": 25.11,
+      "s_above_V_MAX": 0,
+      "samples": 5026
+    },
+    "pulse_10C.csv": {
+      "duration_h": 12.356,
+      "soc_end": 0.0846,
+      "V_min": 2.8945,
+      "V_max": 4.3096,
+      "I_min_A": -5.0,
+      "I_max_A": 10.0,
+      "T_max_C": 13.67,
+      "s_above_V_MAX": 30,
+      "samples": 44481
+    },
+    "udds_10C.csv": {
+      "duration_h": 6.904,
+      "soc_end": 0.0998,
+      "V_min": 3.0251,
+      "V_max": 4.2429,
+      "I_min_A": -4.493,
+      "I_max_A": 8.1,
+      "T_max_C": 12.74,
+      "s_above_V_MAX": 34,
+      "samples": 24857
+    },
+    "us06_10C.csv": {
+      "duration_h": 4.894,
+      "soc_end": 0.0999,
+      "V_min": 3.063,
+      "V_max": 4.2319,
+      "I_min_A": -4.207,
+      "I_max_A": 8.1,
+      "T_max_C": 13.21,
+      "s_above_V_MAX": 17,
+      "samples": 17618
+    },
+    "pulse_25C.csv": {
+      "duration_h": 12.356,
+      "soc_end": 0.0846,
+      "V_min": 2.9331,
+      "V_max": 4.2748,
+      "I_min_A": -5.0,
+      "I_max_A": 10.0,
+      "T_max_C": 27.79,
+      "s_above_V_MAX": 27,
+      "samples": 44481
+    },
+    "udds_25C.csv": {
+      "duration_h": 6.904,
+      "soc_end": 0.0999,
+      "V_min": 3.0618,
+      "V_max": 4.2077,
+      "I_min_A": -4.493,
+      "I_max_A": 8.1,
+      "T_max_C": 27.05,
+      "s_above_V_MAX": 3,
+      "samples": 24857
+    },
+    "us06_25C.csv": {
+      "duration_h": 4.894,
+      "soc_end": 0.1,
+      "V_min": 3.0999,
+      "V_max": 4.1981,
+      "I_min_A": -4.207,
+      "I_max_A": 8.1,
+      "T_max_C": 27.4,
+      "s_above_V_MAX": 0,
+      "samples": 17619
+    },
+    "pulse_40C.csv": {
+      "duration_h": 12.356,
+      "soc_end": 0.0846,
+      "V_min": 2.9686,
+      "V_max": 4.2437,
+      "I_min_A": -5.0,
+      "I_max_A": 10.0,
+      "T_max_C": 42.13,
+      "s_above_V_MAX": 10,
+      "samples": 44481
+    },
+    "udds_40C.csv": {
+      "duration_h": 6.905,
+      "soc_end": 0.0999,
+      "V_min": 3.0964,
+      "V_max": 4.1775,
+      "I_min_A": -4.493,
+      "I_max_A": 8.1,
+      "T_max_C": 41.52,
+      "s_above_V_MAX": 0,
+      "samples": 24858
+    },
+    "us06_40C.csv": {
+      "duration_h": 4.894,
+      "soc_end": 0.1,
+      "V_min": 3.1331,
+      "V_max": 4.1698,
+      "I_min_A": -4.207,
+      "I_max_A": 8.1,
+      "T_max_C": 41.78,
+      "s_above_V_MAX": 0,
+      "samples": 17619
+    }
+  },
+  "q_ref_Ah": 5.14355
+}
